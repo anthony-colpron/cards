@@ -16,10 +16,3 @@ export const cardTemplates: Record<string, CardTemplate> = {
   eleven: { name: 'eleven', value: 11 },
   twelve: { name: 'twelve', value: 12 },
 };
-
-export const playerCards = [
-  [new Card('one'), new Card('two'), new Card('three')],
-  [new Card('four'), new Card('five'), new Card('six')],
-  [new Card('seven'), new Card('eight'), new Card('nine')],
-  [new Card('ten'), new Card('eleven'), new Card('twelve')],
-];

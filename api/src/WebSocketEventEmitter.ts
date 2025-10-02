@@ -6,7 +6,7 @@ export const EVENTS = {
   ALL_USERS: 'allUsers',
 };
 
-export class EventEmitter {
+export class WebSocketEventEmitter {
   io: Server;
 
   constructor(io: Server) {

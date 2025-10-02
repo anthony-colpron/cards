@@ -1,12 +1,16 @@
 import { v4 } from 'uuid';
-import { CardTemplates } from './CardTemplate';
+import { CardTemplate, CardTemplates } from './CardTemplate';
+import { User } from './User';
+import { BaseGameElement } from './BaseGameElement';
 
-export class Card {
+export class Card extends BaseGameElement {
   id: string;
   templateId: string;
   facing: 'up' | 'down' = 'down';
+  owner?: User;
 
-  constructor(templateId: string) {
+  constructor(templateId: string, gameId: string) {
+    super(gameId);
     this.id = v4();
     this.templateId = templateId;
   }
@@ -23,11 +27,15 @@ export class Card {
     this.facing === 'up' ? this.faceDown() : this.faceUp;
   }
 
+  setOwner(owner: User) {
+    this.owner = owner;
+  }
+
   get isFaceUp() {
     return this.facing === 'up';
   }
 
-  getTemplate(cardTemplates: CardTemplates) {
-    return cardTemplates[this.templateId];
+  get template(): CardTemplate | undefined {
+    return this.game?.cardTemplates[this.templateId];
   }
 }

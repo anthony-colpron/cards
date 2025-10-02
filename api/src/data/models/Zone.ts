@@ -1,18 +1,20 @@
+import { BaseGameElement } from './BaseGameElement';
 import { Card } from './Card';
 import { CardTemplates } from './CardTemplate';
 
-type ZoneProps = {
+export type ZoneProps = {
   name: string;
   faceUpFor: string[] | 'everyone';
   cards?: Card[];
 };
 
-export class Zone implements ZoneProps {
+export class Zone extends BaseGameElement implements ZoneProps {
   name: string;
   faceUpFor: string[] | 'everyone';
   cards: Card[];
 
-  constructor(params: ZoneProps) {
+  constructor(params: ZoneProps, gameId: string) {
+    super(gameId);
     this.name = params.name;
     this.faceUpFor = params.faceUpFor;
     this.cards = params.cards || [];
@@ -22,7 +24,7 @@ export class Zone implements ZoneProps {
     if (this.faceUpFor === 'everyone' || this.faceUpFor.includes(userId))
       return this.cards.map((card) => ({
         ...card,
-        template: card.getTemplate(cardTemplates),
+        template: card.template,
       }));
     return this.cards.map(({ templateId, ...rest }) => ({
       ...rest,
